@@ -1,0 +1,10 @@
+{
+  "id": "obsidian-inspector",
+  "name": "Obsidian Inspector",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Local loopback bridge for AI-assisted Obsidian plugin development: hot reload, DOM/CSS inspection, console error capture, and region screenshots.",
+  "author": "ethanpixar",
+  "authorUrl": "https://github.com/ethanpixar/Obsidian-Inspector",
+  "isDesktopOnly": true
+}

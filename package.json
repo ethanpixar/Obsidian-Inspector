@@ -1,0 +1,23 @@
+{
+  "name": "obsidian-inspector",
+  "version": "1.0.0",
+  "description": "Lightweight bridge plugin + MCP server enabling AI agents (Antigravity, Claude, Cursor) to hot-reload Obsidian plugins, inspect live DOM & CSS, read console errors, and capture element screenshots.",
+  "license": "MIT",
+  "author": "ethanpixar",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ethanpixar/Obsidian-Inspector.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "obsidian-inspector": "./mcp/cli.mjs",
+    "obsidian-inspector-mcp": "./mcp/server.mjs"
+  },
+  "scripts": {
+    "mcp": "node ./mcp/server.mjs",
+    "cli": "node ./mcp/cli.mjs",
+    "install-vault": "node ./scripts/install.mjs"
+  }
+}
