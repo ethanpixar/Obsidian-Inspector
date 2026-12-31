@@ -18,6 +18,7 @@
   "scripts": {
     "mcp": "node ./mcp/server.mjs",
     "cli": "node ./mcp/cli.mjs",
-    "install-vault": "node ./scripts/install.mjs"
+    "install-vault": "node ./scripts/install.mjs",
+    "uninstall": "node ./scripts/uninstall.mjs"
   }
 }
