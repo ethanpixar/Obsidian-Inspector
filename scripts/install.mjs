@@ -9,6 +9,7 @@ const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, "..");
 const PLUGIN_SRC_DIR = path.join(REPO_ROOT, "plugin");
 const MCP_SERVER_PATH = path.join(REPO_ROOT, "mcp", "server.mjs");
+const SKILL_SRC_PATH = path.join(REPO_ROOT, ".agents", "skills", "obsidian-inspector", "SKILL.md");
 
 function parseArgs(argv) {
   const flags = {};
@@ -142,7 +143,21 @@ function configureAntigravityMcp() {
   };
 
   fs.writeFileSync(mcpConfigPath, JSON.stringify(config, null, 2) + "\n", "utf8");
-  console.log(`[OK] Configured Antigravity MCP server in ${mcpConfigPath}`);
+  console.log(`[OK] Configured Antigravity global MCP server in ${mcpConfigPath}`);
+
+  if (fs.existsSync(SKILL_SRC_PATH)) {
+    const globalSkillPath = path.join(
+      os.homedir(),
+      ".gemini",
+      "config",
+      "skills",
+      "obsidian-inspector",
+      "SKILL.md"
+    );
+    fs.mkdirSync(path.dirname(globalSkillPath), { recursive: true });
+    fs.copyFileSync(SKILL_SRC_PATH, globalSkillPath);
+    console.log(`[OK] Installed Antigravity global skill in ${globalSkillPath}`);
+  }
 }
 
 function printHelp() {
